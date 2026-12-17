@@ -29,3 +29,11 @@ GYMNASIUM EXPLANATION:
 
 To do so, we’re going to use our first Deep RL library, Stable Baselines3 (SB3).
 https://stable-baselines3.readthedocs.io/en/master/
+
+# to train our model we shalluse; Deep RL library, Stable Baselines3 (SB3).
+#SB3 is a set of reliable implementations of reinforcement learning algorithms in PyTorch.
+#we’re going to use SB3 PPO. PPO (aka Proximal Policy Optimization) is one of the SOTA (state of the art) Deep Reinforcement Learning algorithms that you’ll study during this course.
+#PPO is a combination of:
+
+#alue-based reinforcement learning method: learning an action-value function that will tell us the most valuable action to take given a state and action.
+#Policy-based reinforcement learning method: learning a policy that will give us a probability distribution over actions.
