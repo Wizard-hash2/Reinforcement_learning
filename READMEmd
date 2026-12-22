@@ -37,3 +37,39 @@ https://stable-baselines3.readthedocs.io/en/master/
 
 #alue-based reinforcement learning method: learning an action-value function that will tell us the most valuable action to take given a state and action.
 #Policy-based reinforcement learning method: learning a policy that will give us a probability distribution over actions.
+
+To find the optimal policy, we learned about two different methods:
+
+Policy-based methods: Directly train the policy to select what action to take given a state (or a probability distribution over actions at that state). In this case, we don’t have a value function
+
+Value-based methods: Indirectly, by training a value function that outputs the value of a state or a state-action pair. Given this value function, our policy will take an action.
+
+note Given a state, our action-value function (that we train) outputs the value of each action at that state. Then, our pre-defined Greedy Policy selects the action that will yield the highest value given a state or a state action pair.
+
+1. State Value: V(s)
+
+State value looks at the current board layout as a whole, without committing to a specific move yet. It asks: "Given how the pieces are currently arranged, what are my overall chances of winning from here?"
+• The Chess Example: You look at the board and see you are up by a Queen and a Rook, and your King is safely tucked away. Even before deciding what to move next, you know you are in a winning position. That board configuration has a high state value.
+• How it works: It averages out the potential rewards of all the legal moves you could make next, weighted by how likely you are to make them.
+
+2. Action Value: Q(s, a)
+
+Action value zooms in on a specific move you can make on that exact board. It asks: "Given this current board, how good is it if I specifically move my Knight to F3?"
+• The Chess Example: Even if your overall board position is great (high state value), moving your Queen directly in front of an enemy pawn is a terrible move. That specific state-action pair has a low action value. Conversely, moving your Rook to deliver checkmate has the highest possible action value.
+• How it works: Instead of averaging all possibilities, it evaluates the expected future reward of committing to one exact action first, and then playing normally afterward.
+
+#BELLMAN EQUATION
+The Bellman equation simplifies our state value or state-action value calculation.
+![alt text](image.png)
+
+# Monte Carlo vs Temporal Difference Learning
+![alt text](image-1.png)
+With Monte Carlo, we update the value function from a complete episode, and so we use the actual accurate discounted return of this episode.
+
+With TD Learning, we update the value function from a step, and we replace
+G
+t
+G 
+t
+​
+ , which we don’t know, with an estimated return called the TD target.
