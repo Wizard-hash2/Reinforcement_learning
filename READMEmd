@@ -56,7 +56,7 @@ State value looks at the current board layout as a whole, without committing to 
 
 Action value zooms in on a specific move you can make on that exact board. It asks: "Given this current board, how good is it if I specifically move my Knight to F3?"
 • The Chess Example: Even if your overall board position is great (high state value), moving your Queen directly in front of an enemy pawn is a terrible move. That specific state-action pair has a low action value. Conversely, moving your Rook to deliver checkmate has the highest possible action value.
-• How it works: Instead of averaging all possibilities, it evaluates the expected future reward of committing to one exact action first, and then playing normally afterward.
+• How it works: Instead of averaging all possibilities, it evaluates the expected future reward of committing to one exact action first, and then playing normally -afterward.
 
 # BELLMAN EQUATION
 The Bellman equation simplifies our state value or state-action value calculation.
